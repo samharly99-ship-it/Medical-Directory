@@ -93,11 +93,17 @@ mark{background:var(--was);color:inherit;border-radius:3px;padding:0 1px}
 .r.sm h2{font-size:14px;margin:0 0 2px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
-#splashScreen{position:fixed;inset:0;z-index:9999;background:#0b1120;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease,visibility .45s ease}
+#splashScreen{position:fixed;inset:0;z-index:9999;background:#0b1120;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .45s ease,visibility .45s ease}
+#splashScreen .tap-hint{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);left:50%;transform:translateX(-50%);background:rgba(14,107,102,.92);color:#fff;padding:10px 22px;border-radius:999px;font-size:15px;font-weight:700;border:1.5px solid #FFD13B;box-shadow:0 4px 16px rgba(0,0,0,.45);pointer-events:none;white-space:nowrap}
+
 #splashScreen img{width:100%;height:100%;object-fit:cover;max-width:520px}
 #splashScreen.hide{opacity:0;visibility:hidden;pointer-events:none}
 </style>
-</head>
+<div id="splashScreen" onclick="this.classList.add('hide')" role="button" tabindex="0" aria-label="اضغط للدخول إلى الدليل">
+  <img src="splash.png" alt="دليل مقدمي الخدمات الطبية — تعاقدات ٢٠٢٦">
+  <span class="tap-hint">اضغط على الشاشة للدخول</span>
+</div>
+
 <body>
 <div id="splashScreen"><img src="splash.png" alt="دليل مقدمي الخدمات الطبية — تعاقدات ٢٠٢٦"></div>
 <script>setTimeout(()=>{const s=document.getElementById("splashScreen");if(s)s.classList.add("hide")},1800);</script>
