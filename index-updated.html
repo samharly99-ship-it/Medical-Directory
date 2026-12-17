@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e6b66" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="تعاقدات ٢٠٢٦" />
+  <title>دليل مقدمي الخدمات الطبية — تعاقدات ٢٠٢٦</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #121c30;
+      --card2: #18253f;
+      --txt: #f1f5f9;
+      --mut: #94a3b8;
+      --line: #263654;
+      --acs: #0e6b66;
+      --acs2: #14918a;
+      --gold: #ffd13b;
+      --was: #d97706;
+      --ok: #16a34a;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--txt);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+      min-height: 100%;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 18, 32, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--txt);
+    }
+    .badge {
+      background: rgba(14, 107, 102, 0.35);
+      border: 1px solid var(--acs2);
+      color: var(--gold);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .tabs button {
+      background: var(--card);
+      color: var(--mut);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tabs button[aria-selected="true"] {
+      background: var(--acs);
+      color: #fff;
+      border-color: var(--acs2);
+    }
+    #ctl { display: grid; gap: 8px; }
+    .sb input, .sel select {
+      width: 100%;
+      background: var(--card);
+      color: var(--txt);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+    }
+    .mode, .seg {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mode button, .seg button {
+      background: var(--card);
+      color: var(--mut);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode button[aria-pressed="true"], .seg button[aria-pressed="true"] {
+      background: var(--card2);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+    .sel {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    section, main {
+      padding: 14px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--txt);
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--mut);
+    }
+    .tag {
+      background: var(--card2);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 2px 8px;
+      color: var(--txt);
+    }
+    .mini {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mini div {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .mini b {
+      display: block;
+      font-size: 20px;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+    .form-grid {
+      display: grid;
+      gap: 8px;
+    }
+    .form-grid input, .form-grid select {
+      width: 100%;
+      background: var(--card);
+      color: var(--txt);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+    }
+    .btn-primary {
+      background: var(--acs);
+      color: #fff;
+      border: 1px solid var(--acs2);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Splash screen: tap-to-enter only, full image visible without clipping */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0b1220;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #splashScreen img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #splashScreen .tap-hint {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(14, 107, 102, 0.94);
+      color: #ffffff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      border: 1.5px solid #ffd13b;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    #splashScreen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="splashScreen" onclick="this.classList.add('hide')" role="button" tabindex="0" aria-label="اضغط للدخول إلى الدليل">
+    <img src="splash.png" alt="دليل مقدمي الخدمات الطبية — تعاقدات ٢٠٢٦" />
+    <span class="tap-hint">اضغط على الشاشة للدخول</span>
+  </div>
+
+  <header>
+    <div class="top">
+      <h1>دليل مقدمي الخدمات الطبية — تعاقدات ٢٠٢٦</h1>
+      <span class="badge">M1 – M4</span>
+    </div>
+    <div class="tabs" role="tablist">
+      <button id="tabStats" role="tab" aria-selected="false" data-view="statsView">الإحصائيات</button>
+      <button id="tabSearch" role="tab" aria-selected="true" data-view="searchView">البحث</button>
+      <button id="tabNew" role="tab" aria-selected="false" data-view="newView">مزود جديد</button>
+    </div>
+    <div id="ctl">
+      <div class="sb">
+        <input type="search" id="q" placeholder="ابحث بالاسم أو المنطقة أو التخصص..." />
+      </div>
+      <div class="mode" role="group" aria-label="نطاق البحث">
+        <button data-m="all" aria-pressed="true">الكل</button>
+        <button data-m="n" aria-pressed="false">الاسم</button>
+        <button data-m="s" aria-pressed="false">التخصص</button>
+        <button data-m="a" aria-pressed="false">العنوان</button>
+      </div>
+      <div class="seg" id="cats" role="group" aria-label="الفئة">
+        <button data-c="all" aria-pressed="true">جميع الفئات</button>
+        <button data-c="h" aria-pressed="false">مستشفيات</button>
+        <button data-c="d" aria-pressed="false">أطباء</button>
+        <button data-c="c" aria-pressed="false">مراكز</button>
+        <button data-c="p" aria-pressed="false">صيدليات</button>
+      </div>
+      <div class="sel">
+        <select id="reg" aria-label="المنطقة">
+          <option value="">كل المناطق (M1–M4)</option>
+          <option value="M1">M1</option>
+          <option value="M2">M2</option>
+          <option value="M3">M3</option>
+          <option value="M4">M4</option>
+        </select>
+        <select id="spec" aria-label="التخصص أو نوع الخدمة">
+          <option value="">كل التخصصات</option>
+        </select>
+        <select id="area" aria-label="النطاق الجغرافي">
+          <option value="">كل النطاقات</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <section id="statsView" hidden></section>
+
+  <section id="newView" hidden>
+    <div class="card">
+      <h2>إضافة مزود خدمة جديد</h2>
+      <div class="form-grid">
+        <input type="text" id="fName" placeholder="اسم مقدم الخدمة" />
+        <select id="fGroup">
+          <option value="M1">M1</option>
+          <option value="M2">M2</option>
+          <option value="M3">M3</option>
+          <option value="M4">M4</option>
+        </select>
+        <select id="fCat">
+          <option value="h">مستشفيات</option>
+          <option value="d">أطباء</option>
+          <option value="c">مراكز</option>
+          <option value="p">صيدليات</option>
+        </select>
+        <input type="text" id="fSpec" placeholder="التخصص أو الفئة الفرعية" />
+        <input type="text" id="fArea" placeholder="المنطقة / العنوان" />
+        <button type="button" class="btn-primary" id="btnAdd">حفظ في القائمة المحلية</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="searchView">
+    <div id="list"></div>
+  </main>
+
+  <script>
+    // Replace the sample array below with your full DATA array from your original index.html
+    const INITIAL_DATA = [
+      { g: "M1", c: "h", s: "مستشفى عام", n: "نموذج — مستشفى المنطقة الأولى", a: "بيروت / M1" }
+    ];
+
+    const STORAGE_KEY = "med_dir_2026_custom_providers";
+    let customData = [];
+    try {
+      customData = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (!Array.isArray(customData)) customData = [];
+    } catch (_) {
+      customData = [];
+    }
+
+    const CATS = { h: "مستشفيات", d: "أطباء", c: "مراكز", p: "صيدليات" };
+    const $ = (id) => document.getElementById(id);
+    const norm = (s) => (s || "").toString().replace(/[\u064B-\u065F\u0670]/g, "").trim().toLowerCase();
+    const uniq = (arr) => [...new Set(arr.filter(Boolean))];
+
+    function allData() {
+      return [...customData, ...INITIAL_DATA].map((r) => ({
+        ...r,
+        _n: norm(r.n),
+        _s: norm(r.s),
+        _a: norm(r.a)
+      }));
+    }
+
+    let st = { view: "searchView", cat: "all", mode: "all", q: "", reg: "", spec: "", area: "" };
+
+    function fillSelects() {
+      const rows = allData();
+      const prevSpec = $("spec").value;
+      const prevArea = $("area").value;
+      const specs = uniq(rows.map((r) => r.s)).sort();
+      const areas = uniq(rows.map((r) => r.a)).sort();
+
+      $("spec").innerHTML = `<option value="">كل التخصصات</option>` + specs.map((v) => `<option value="${v}">${v}</option>`).join("");
+      $("area").innerHTML = `<option value="">كل النطاقات</option>` + areas.map((v) => `<option value="${v}">${v}</option>`).join("");
+
+      if (specs.includes(prevSpec)) $("spec").value = prevSpec;
+      if (areas.includes(prevArea)) $("area").value = prevArea;
+    }
+
+    function filteredRows() {
+      const qn = norm(st.q);
+      return allData().filter((r) => {
+        if (st.cat !== "all" && r.c !== st.cat) return false;
+        if (st.reg && r.g !== st.reg) return false;
+        if (st.spec && r.s !== st.spec) return false;
+        if (st.area && r.a !== st.area) return false;
+        if (!qn) return true;
+        if (st.mode === "n") return r._n.includes(qn);
+        if (st.mode === "s") return r._s.includes(qn);
+        if (st.mode === "a") return r._a.includes(qn);
+        return r._n.includes(qn) || r._s.includes(qn) || r._a.includes(qn) || norm(r.g).includes(qn);
+      });
+    }
+
+    function renderList() {
+      const rows = filteredRows();
+      if (!rows.length) {
+        $("list").innerHTML = `<div class="card"><h2>لا توجد نتائج مطابقة</h2><div class="meta">جرّب تغيير الفلتر أو عبارة البحث.</div></div>`;
+        return;
+      }
+      $("list").innerHTML = rows.slice(0, 150).map((r) => `
+        <article class="card">
+          <h2>${r.n || "بدون اسم"}</h2>
+          <div class="meta">
+            <span class="tag">${r.g || "-"}</span>
+            <span class="tag">${CATS[r.c] || r.c || "-"}</span>
+            ${r.s ? `<span class="tag">${r.s}</span>` : ""}
+            ${r.a ? `<span class="tag">${r.a}</span>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderStats() {
+      const rows = allData();
+      const byCat = Object.entries(CATS).map(([k, label]) => `<div class="card"><h2>${label}</h2><div class="meta">العدد: ${rows.filter((r) => r.c === k).length}</div></div>`).join("");
+      const byReg = ["M1", "M2", "M3", "M4"].map((g) => `<div><b>${rows.filter((r) => r.g === g).length}</b><span>${g}</span></div>`).join("");
+      $("statsView").innerHTML = `
+        <div class="mini">
+          <div><b>${rows.length}</b><span>إجمالي المزودين</span></div>
+          ${byReg}
+        </div>
+        ${byCat}
+      `;
+    }
+
+    function switchView(viewId) {
+      st.view = viewId;
+      $("statsView").hidden = viewId !== "statsView";
+      $("searchView").hidden = viewId !== "searchView";
+      $("newView").hidden = viewId !== "newView";
+      $("ctl").hidden = viewId === "newView";
+
+      for (const btn of document.querySelectorAll(".tabs button")) {
+        btn.setAttribute("aria-selected", String(btn.dataset.view === viewId));
+      }
+      if (viewId === "statsView") renderStats();
+      if (viewId === "searchView") renderList();
+    }
+
+    for (const btn of document.querySelectorAll(".tabs button")) {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    }
+
+    $("q").addEventListener("input", (e) => { st.q = e.target.value; renderList(); });
+    $("reg").addEventListener("change", (e) => { st.reg = e.target.value; renderList(); });
+    $("spec").addEventListener("change", (e) => { st.spec = e.target.value; renderList(); });
+    $("area").addEventListener("change", (e) => { st.area = e.target.value; renderList(); });
+
+    for (const btn of document.querySelectorAll(".mode button")) {
+      btn.addEventListener("click", () => {
+        st.mode = btn.dataset.m;
+        for (const b of document.querySelectorAll(".mode button")) b.setAttribute("aria-pressed", String(b === btn));
+        renderList();
+      });
+    }
+
+    for (const btn of document.querySelectorAll("#cats button")) {
+      btn.addEventListener("click", () => {
+        st.cat = btn.dataset.c;
+        for (const b of document.querySelectorAll("#cats button")) b.setAttribute("aria-pressed", String(b === btn));
+        renderList();
+      });
+    }
+
+    $("btnAdd").addEventListener("click", () => {
+      const n = $("fName").value.trim();
+      if (!n) return;
+      const item = {
+        g: $("fGroup").value,
+        c: $("fCat").value,
+        s: $("fSpec").value.trim(),
+        a: $("fArea").value.trim(),
+        n
+      };
+      customData.unshift(item);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(customData));
+      $("fName").value = "";
+      $("fSpec").value = "";
+      $("fArea").value = "";
+      fillSelects();
+      switchView("searchView");
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    fillSelects();
+    renderList();
+  </script>
+</body>
+</html>
